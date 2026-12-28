@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'application'
     id 'checkstyle'
+    id 'jacoco'
     id 'com.github.johnrengelman.shadow' version '7.1.2'
 }
 
@@ -34,8 +35,7 @@ application {
 }
 
 shadowJar {
-    archiveBaseName.set("duke")
-    archiveClassifier.set("")
+    archiveFileName.set("FitnessONE.jar")
 }
 
 checkstyle {
@@ -46,3 +46,43 @@ run{
     enableAssertions = true
     standardInput = System.in
 }
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Run the original input/output fixture in isolation from any coach's saved roster.
+tasks.register('cliTest') {
+    group = 'verification'
+    description = 'Verify the packaged application against the team CLI transcript.'
+    dependsOn shadowJar
+    doLast {
+        def output = new ByteArrayOutputStream()
+        def sandbox = temporaryDir
+        def javaBinary = System.getProperty('os.name').startsWith('Windows') ? 'java.exe' : 'java'
+        def jarFile = shadowJar.archiveFile.get().asFile
+        file('text-ui-test/input.txt').withInputStream { commands ->
+            exec {
+                workingDir sandbox
+                commandLine new File(System.getProperty('java.home'), "bin/$javaBinary"), '-jar', jarFile.absolutePath
+                standardInput = commands
+                standardOutput = output
+            }
+        }
+        def actual = output.toString('UTF-8').normalize().stripTrailing()
+        def expected = file('text-ui-test/EXPECTED.TXT').getText('UTF-8').normalize().stripTrailing()
+        if (actual != expected) {
+            throw new GradleException("Unexpected CLI output:\n" + actual)
+        }
+    }
+}
+
+check.dependsOn jacocoTestReport, cliTest

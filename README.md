@@ -1,68 +1,98 @@
 # FitnessONE
 
-W14 Team 1 CS2113 tp
+[![Java CI](https://github.com/hyeungac/fitness-one/actions/workflows/gradle.yml/badge.svg?branch=master)](https://github.com/hyeungac/fitness-one/actions/workflows/gradle.yml)
+[![JUnit tests in this snapshot](https://img.shields.io/badge/JUnit_5-114_tests-126b58)](#tests-and-coverage)
+[![JaCoCo line coverage in this snapshot](https://img.shields.io/badge/JaCoCo-58%25_lines-23558a)](#tests-and-coverage)
 
-This is a project template for a greenfield Java project. It's named after the Java mascot _Duke_. Given below are instructions on how to use it.
+**FitnessONE is a Java 17 command-line app for coaches.** Keep a roster, plan training sessions, log exercises and see which athletes have completed their work. The app saves changes locally after each successful command.
 
-## Setting up in Intellij
+I’m Gordon Yeung. I built the session creation, session deletion and leaderboard commands as part of a five-person team at NUS. This is my personal fork of [the CS2113 team project](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker).
 
-Prerequisites: JDK 17 (use the exact version), update Intellij to the most recent version.
+[My contributions](docs/team/hyeungac.md) · [User guide](docs/UserGuide.md) · [Developer guide](docs/DeveloperGuide.md) · [Team release v2.1](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/releases/tag/v2.1)
 
-1. **Ensure Intellij JDK 17 is defined as an SDK**, as described [here](https://www.jetbrains.com/help/idea/sdk.html#set-up-jdk) -- this step is not needed if you have used JDK 17 in a previous Intellij project.
-1. **Import the project _as a Gradle project_**, as described [here](https://se-education.org/guides/tutorials/intellijImportGradleProject.html).
-1. **Verify the setup**: After the importing is complete, locate the `src/main/java/seedu/duke/Duke.java` file, right-click it, and choose `Run Duke.main()`. If the setup is correct, you should see something like the below:
-   ```
-   > Task :compileJava
-   > Task :processResources NO-SOURCE
-   > Task :classes
-   
-   > Task :Duke.main()
-   Hello from
-    ____        _        
-   |  _ \ _   _| | _____ 
-   | | | | | | | |/ / _ \
-   | |_| | |_| |   <  __/
-   |____/ \__,_|_|\_\___|
-   
-   What is your name?
-   ```
-   Type some word and press enter to let the execution proceed to the end.
+![Terminal walkthrough showing two athletes, a strength session, a completed exercise and the resulting leaderboard](docs/demo/fitness-one.gif)
 
-**Warning:** Keep the `src\main\java` folder as the root folder for Java files (i.e., don't rename those folders or move Java files to another folder outside of this folder path), as this is the default location some tools (e.g., Gradle) expect to find Java files.
+*Selected CLI output from a fresh roster with fictional athletes. Leo earns one point for completing an exercise and another for completing the session. [View the commands as text](docs/demo/commands.txt).*
 
-## Build automation using Gradle
+## My contributions
 
-* This project uses Gradle for build automation and dependency management. It includes a basic build script as well (i.e. the `build.gradle` file).
-* If you are new to Gradle, refer to the [Gradle Tutorial at se-education.org/guides](https://se-education.org/guides/tutorials/gradle.html).
+| Feature | Implementation | Team pull request |
+| --- | --- | --- |
+| Training sessions | Added [session creation](src/main/java/seedu/fitnessone/command/NewSessionCommand.java) and [deletion](src/main/java/seedu/fitnessone/command/DeleteSessionCommand.java) with athlete and session ID checks. | [#40](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/40) |
+| Athlete rankings | Implemented [the leaderboard command](src/main/java/seedu/fitnessone/command/LeaderboardCommand.java), score calculation and descending ranking. | [#69](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/69) |
+| Testing and validation | Added 13 JUnit tests for session commands and tightened argument validation after peer testing. | [#67](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/67) · [#167](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/167) |
+| Documentation | Authored nine PlantUML sequence diagrams and documented command behaviour for users and developers. | [#103](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/103) · [#104](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/104) |
 
-## Testing
+**In this fork** I added seven leaderboard tests, JaCoCo coverage reports and a cross-platform check that runs the packaged application twice to verify that scores persist. The [team credits](docs/AboutUs.md) and [original release](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/releases/tag/v2.1) document the shared project.
 
-### I/O redirection tests
+## Try it
 
-* To run _I/O redirection_ tests (aka _Text UI tests_), navigate to the `text-ui-test` and run the `runtest(.bat/.sh)` script.
+For the original classroom release, download the [team’s v2.1 JAR](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/releases/download/v2.1/CS2113-W14-1.FitnessONE.jar) and run it in a new folder with Java 17.
 
-### JUnit tests
+```sh
+java -jar CS2113-W14-1.FitnessONE.jar
+```
 
-* A skeleton JUnit test (`src/test/java/seedu/duke/DukeTest.java`) is provided with this project template. 
-* If you are new to JUnit, refer to the [JUnit Tutorial at se-education.org/guides](https://se-education.org/guides/tutorials/junit.html).
+To build this fork, install **JDK 17** and use the included Gradle wrapper. Start in a fresh working directory so the example IDs match. The roster lives in `data/athletes_export.txt` relative to the directory where you launch the JAR.
 
-## Checkstyle
+```sh
+git clone https://github.com/hyeungac/fitness-one.git
+cd fitness-one
+./gradlew shadowJar
+mkdir practice
+cd practice
+java -jar ../build/libs/FitnessONE.jar
+```
 
-* A sample CheckStyle rule configuration is provided in this project.
-* If you are new to Checkstyle, refer to the [Checkstyle Tutorial at se-education.org/guides](https://se-education.org/guides/tutorials/checkstyle.html).
+On Windows, use `gradlew.bat` in place of `./gradlew`. Enter the following commands one at a time. Use `/help` for the full command list and `bye` to quit.
 
-## CI using GitHub Actions
+```text
+/newathlete Maya Chen
+/newathlete Leo Lau
+/newsession 0002 Strength
+/newexercise 0002 001 Squats 3 10
+/completeexercise 0002 001 01
+/completesession 0002 001
+/leaderboard
+bye
+```
 
-The project uses [GitHub actions](https://github.com/features/actions) for CI. When you push a commit to this repo or PR against it, GitHub actions will run automatically to build and verify the code as updated by the commit/PR.
+Run the JAR again in the same folder and enter `/leaderboard`. Leo should still have two points and Maya zero. Use a separate working folder for each roster and keep athlete data out of version control.
 
-## Documentation
+## How a command runs
 
-`/docs` folder contains a skeleton version of the project documentation.
+```mermaid
+flowchart LR
+    UI[Terminal UI] -->|input| App[FitnessONE]
+    App -->|parse| Parser
+    Parser -->|creates| Command
+    App -->|execute| Command
+    Command -->|update or query| Coach
+    Coach --> Roster[Athletes and sessions]
+    Command -->|output| UI
+    App -->|load and save| Storage[StorageManager]
+    Storage --> File[Local text file]
+```
 
-Steps for publishing documentation to the public: 
-1. If you are using this project template for an individual project, go your fork on GitHub.<br>
-   If you are using this project template for a team project, go to the team fork on GitHub.
-1. Click on the `settings` tab.
-1. Scroll down to the `GitHub Pages` section.
-1. Set the `source` as `master branch /docs folder`.
-1. Optionally, use the `choose a theme` button to choose a theme for your documentation.
+Each command implements a common [interface](src/main/java/seedu/fitnessone/command/Command.java). For `/leaderboard`, [Coach](src/main/java/seedu/fitnessone/controller/Coach.java) collects current scores from [Athlete](src/main/java/seedu/fitnessone/model/Athlete.java) and sorts a separate list. Tied athletes keep their roster order. Undoing a completion or deleting a session changes the next score without changing the original roster order.
+
+[Team architecture diagram](docs/diagrams/architecture.png) · [Leaderboard sequence diagram](docs/diagrams/Leaderboard_sequence.png) · [PlantUML source](docs/diagrams/Leaderboard_sequence.puml)
+
+## Tests and coverage
+
+From the repository root, run the full check or just the leaderboard tests.
+
+```sh
+./gradlew clean check
+./gradlew test --tests '*LeaderboardCommandTest'
+```
+
+The full command builds the executable JAR, checks style, runs JUnit and the original terminal transcript, and generates HTML and XML coverage reports. Inspect `build/reports/tests/test/index.html` and `build/reports/jacoco/test/html/index.html`. Run the full check before comparing coverage, since a filtered test run covers fewer classes.
+
+| Local verification snapshot | Result |
+| --- | --- |
+| JUnit suite | 114 passed, including 7 new [leaderboard tests](src/test/java/seedu/fitnessone/command/LeaderboardCommandTest.java) |
+| JaCoCo line coverage across the application | 704 of 1,213 lines (58.0%) |
+| JaCoCo coverage of the LeaderboardCommand class | 16 of 16 lines and 2 of 2 branches |
+
+The CI badge tracks the [latest workflow](https://github.com/hyeungac/fitness-one/actions/workflows/gradle.yml). The test and coverage figures above are a snapshot. Each workflow checks Linux, macOS and Windows and attaches the Linux reports as `fitness-one-reports`.

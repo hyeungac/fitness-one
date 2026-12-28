@@ -40,7 +40,7 @@ FitnessONE is a **desktop application for fitness coaches to manage multiple ath
 
 1. Ensure you have Java `17` or above installed on your computer.
 
-2. Download the latest `FitnessONE.jar` file from [here](https://github.com/AY2526S1-CS2113-W14-1/tp/releases).
+2. Download `CS2113-W14-1.FitnessONE.jar` from the [team’s v2.1 release](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/releases/tag/v2.1) and rename it to `FitnessONE.jar`, or [build this fork](../README.md#try-it).
 
 3. Copy the file to the folder you want to use as the home folder for FitnessONE.
 

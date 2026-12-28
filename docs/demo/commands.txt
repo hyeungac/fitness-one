@@ -1,0 +1,8 @@
+/newathlete Maya Chen
+/newathlete Leo Lau
+/newsession 0002 Strength
+/newexercise 0002 001 Squats 3 10
+/completeexercise 0002 001 01
+/completesession 0002 001
+/leaderboard
+bye

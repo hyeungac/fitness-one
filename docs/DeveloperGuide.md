@@ -701,9 +701,9 @@ For the tests themselves we split them up first of all in different components t
 ## Appendix: Instructions for Manual Testing
 ### Launch and shutdown
 This section will assist and guide testers through manual validation of FitnessOne’s core features.
-Make sure that the JAR file has been correctly built (e.g., FitnessOne.jar) and can be run in a terminal:
+Make sure that the JAR file has been correctly built (e.g., FitnessONE.jar) and can be run in a terminal:
 ```
-java -jar FitnessOne.jar
+java -jar FitnessONE.jar
 ```
 
 To shutdown the program simply type the command:

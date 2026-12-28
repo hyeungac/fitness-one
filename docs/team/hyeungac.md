@@ -1,50 +1,35 @@
-# hyeungac - Project Portfolio Page
+# Gordon Yeung · FitnessONE
 
-## Overview
-FitnessOne is a system that helps coach manage athletes in his team, by controlling sessions and exercises of them
+[GitHub profile](https://github.com/hyeungac) · [Project overview](../../README.md) · [Team](../AboutUs.md) · [My merged pull requests](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pulls?q=is%3Apr+author%3Ahyeungac+is%3Amerged)
 
----
+I worked on FitnessONE in a five-person team for the NUS CS2113 software engineering course. My main responsibility was helping coaches manage training sessions and compare athletes’ progress.
 
-## Summary of Contributions
+## Session management
 
-### Code Contributed
-[RepoSense link](https://nus-cs2113-ay2526s1.github.io/tp-dashboard/?search=hyeungac&breakdown=true&sort=groupTitle%20dsc&sortWithin=title&since=2025-09-19T00%3A00%3A00&timeframe=commit&mergegroup=&groupSelect=groupByRepos&checkedFileTypes=docs~functional-code~test-code~other&filteredFileName=)
+I added [session creation](../../src/main/java/seedu/fitnessone/command/NewSessionCommand.java) and [deletion](../../src/main/java/seedu/fitnessone/command/DeleteSessionCommand.java). A coach supplies an athlete ID and training notes to create a session. The app assigns a session ID within that athlete’s history. To delete a session, the coach supplies both IDs.
 
-### Features Implemented
+I wrote seven [creation tests](../../src/test/java/seedu/fitnessone/command/NewSessionCommandTest.java) and six [deletion tests](../../src/test/java/seedu/fitnessone/command/DeleteSessionCommandTest.java). After peer evaluation, I tightened argument checks across command handlers and updated parser tests.
 
-#### New Feature: New Session Command
-    - allowing user to add a session to an athlete with the athlete ID, the system will generate an ID for the session
-    - error handling: the implementation includes input validation to ensure the athlete ID is an integer and existing.
-    - code `NewSessionCommand.java`
+[Session commands #40](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/40) · [JUnit tests #67](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/67) · [Post-evaluation fixes #167](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/167)
 
-#### New Feature: Delete Session Command
-    - allowing user to delete a session to an athlete with the athlete ID and session ID
-    - error handling: the implementation includes input validation to ensure the input is exactly 3 parts, and the athlete ID together with session ID are integers and existing.
-    - code `DeleteSessionCommand.java`
-#### New Feature: Leaderboard Command
-    - allowing user to view the achivements of athletes
-    - implementation: calculating the sessions and exercises completed by each athlete, rank the athletes
-    - error handling: the implementation includes input validation to ensure the input is exactly 3 parts, and the athlete ID together with session ID are integers and existing.
-    - `LeaderboardCommand.java`
+## Athlete leaderboard
 
-### Testing
-    - adding tests for NewSession and DeleteSession
+I implemented [`/leaderboard`](../../src/main/java/seedu/fitnessone/command/LeaderboardCommand.java), which takes no arguments. Each completed exercise earns one point, and each completed session earns one more. For example, three sets of ten squats count as one completed exercise. Deleting the containing session removes both the session point and any points earned from its exercises.
 
-### Documentation
+The command reads the current roster and sorts a separate list of results. This keeps the coach’s original roster intact and ensures that changes to completion status are reflected on the next query.
 
-#### User Guide
-    - Added documentation for adding and deleting session features
-    - Provided examples and usage patterns for new session and delete session commands
+[Leaderboard #69](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/69) · [Sequence diagram](../diagrams/Leaderboard_sequence.png)
 
-#### Developer Guide
-    - added explanation and sequence diagram in implementation for the following parts:
-        - CompleteExerciseCommand
-        - CompleteSession
-        - DeleteAthlete
-        - DeleteExercise
-        - DeleteSession
-        - ExitCommand
-        - FlagAthlete
-        - Leaderboard
-        - ListAthlete
+## Documentation
 
+I wrote user-facing examples and documented nine workflows with PlantUML sequence diagrams.
+
+- Completion of [exercises](../diagrams/CompleteExercise_sequence.puml) and [sessions](../diagrams/CompleteSession_sequence.puml)
+- Deletion of [athletes](../diagrams/DeleteAthlete_sequence.puml), [exercises](../diagrams/DeleteExercise_sequence.puml) and [sessions](../diagrams/DeleteSession_sequence.puml)
+- [Flagging](../diagrams/FlagAthlete_sequence.puml), [listing](../diagrams/ListAthlete_sequence.puml), [ranking](../diagrams/Leaderboard_sequence.puml) and [exiting](../diagrams/Exit_sequence.puml)
+
+[User guide changes #70](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/70) · [Developer guide #103](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/103) · [Navigation #104](https://github.com/AY2526S1-CS2113-W14-1/NUS_Project-CLI_Fitness_Tracker/pull/104)
+
+## Follow-up work in my personal fork
+
+After the team release, I added [seven leaderboard tests](../../src/test/java/seedu/fitnessone/command/LeaderboardCommandTest.java), integrated JaCoCo reporting and automated the [demo commands](../demo/commands.txt) in [GitHub Actions](../../.github/workflows/gradle.yml). The workflow launches the packaged JAR, records a workout, restarts the app and checks the saved scores on three operating systems.

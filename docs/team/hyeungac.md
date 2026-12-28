@@ -32,4 +32,4 @@ I wrote user-facing examples and documented nine workflows with PlantUML sequenc
 
 ## Follow-up work in my personal fork
 
-After the team release, I added [seven leaderboard tests](../../src/test/java/seedu/fitnessone/command/LeaderboardCommandTest.java), integrated JaCoCo reporting and automated the [demo commands](../demo/commands.txt) in [GitHub Actions](../../.github/workflows/gradle.yml). The workflow launches the packaged JAR, records a workout, restarts the app and checks the saved scores on three operating systems.
+After the team release, I added [seven leaderboard tests](../../src/test/java/seedu/fitnessone/command/LeaderboardCommandTest.java), integrated JaCoCo reporting and automated the [demo commands](../demo/commands.txt) in [GitHub Actions](../../.github/workflows/gradle.yml). The check launches the packaged JAR, records a workout, restarts the app and checks the saved scores. It runs automatically on Ubuntu and Windows and [on demand on macOS](../../.github/workflows/macos.yml).

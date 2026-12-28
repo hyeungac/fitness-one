@@ -95,4 +95,6 @@ The full command builds the executable JAR, checks style, runs JUnit and the ori
 | JaCoCo line coverage across the application | 704 of 1,213 lines (58.0%) |
 | JaCoCo coverage of the LeaderboardCommand class | 16 of 16 lines and 2 of 2 branches |
 
-The CI badge tracks the [latest workflow](https://github.com/hyeungac/fitness-one/actions/workflows/gradle.yml). The test and coverage figures above are a snapshot. Each workflow checks Linux, macOS and Windows and attaches the Linux reports as `fitness-one-reports`.
+The badge tracks [Java CI](https://github.com/hyeungac/fitness-one/actions/workflows/gradle.yml), which runs on Ubuntu and Windows for pushes and pull requests. The Linux job publishes the JUnit and JaCoCo reports as `fitness-one-reports`. The figures above are a local snapshot.
+
+To run the same checks on macOS, open [Java 17 on macOS (manual)](https://github.com/hyeungac/fitness-one/actions/workflows/macos.yml), select **Run workflow**, choose a branch and confirm. This separate run has no effect on the Java CI badge.
